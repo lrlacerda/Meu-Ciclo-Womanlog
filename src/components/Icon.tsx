@@ -129,6 +129,15 @@ const PATHS = {
       <path d="m9 9.6 5.4 4.8" />
     </>
   ),
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 14.5c.9 1.2 2 1.8 3.5 1.8s2.6-.6 3.5-1.8M9 9.5h.01M15 9.5h.01" />
+    </>
+  ),
+  flask: <path d="M9.5 3h5M10.5 3v6.2L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.8V3M8.5 15h7" />,
+  edit: <path d="M4 20h4L19.5 8.5l-4-4L4 16v4ZM13.5 6.5l4 4" />,
+  pulse: <path d="M3 12h4l2-6 4 12 2-6h6" />,
 } as const;
 
 export type IconName = keyof typeof PATHS;

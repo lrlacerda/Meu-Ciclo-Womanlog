@@ -367,3 +367,51 @@ select { background: var(--bg); border: 1.5px solid var(--line); border-radius: 
 .chip { display: inline-flex; align-items: center; }
 
 .moon { font-size: .74rem; top: 0; left: 2px; }
+
+
+/* ---------- calendário em blocos, com os ícones do que foi registrado ---------- */
+.cal-card { position: relative; overflow: hidden; }
+.cal-card > *:not(.cal-deco) { position: relative; z-index: 1; }
+.cal-deco { position: absolute; z-index: 0; right: -70px; top: 60px; width: 260px; height: 260px; color: var(--primary); opacity: .08; pointer-events: none; }
+.cal-grid.tiles { gap: 6px; }
+.cal-wd { font-size: .72rem; }
+.cal-day.tile { aspect-ratio: .78; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; place-items: unset; text-align: left; border-radius: 15px 15px 18px 18px; background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 1px 2px rgba(60, 30, 90, .06); padding: 4px 5px; font-size: 1rem; line-height: 1; color: var(--text); position: relative; }
+.cal-day.tile .dn { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
+.cal-day.tile .dn sup { font-size: .58rem; font-weight: 600; margin-left: 2px; vertical-align: super; color: var(--primary); }
+.cal-day.tile .mk { position: absolute; left: 4px; right: 3px; bottom: 4px; display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; }
+.cal-day.tile .mk-i { display: inline-flex; line-height: 0; }
+.cal-day.tile .em { font-size: .82rem; line-height: 1; }
+.cal-day.tile .mk-more { font-size: .6rem; color: var(--muted); line-height: 1; }
+.cal-day.tile .petals { position: absolute; top: 4px; right: 4px; display: block; line-height: 0; }
+.cal-day.tile .petals.lightp { opacity: .55; }
+.cal-day.tile .moon { position: absolute; top: auto; bottom: 24px; right: 3px; left: auto; font-size: .72rem; }
+.cal-day.tile .dot { top: auto; right: 5px; bottom: 5px; }
+/* estados */
+.cal-day.tile.fertile, .cal-day.tile.light, .cal-day.tile.ovulation { background: var(--card); color: var(--text); border: 1.5px solid var(--line); }
+.cal-day.tile.predicted { background: color-mix(in srgb, var(--forecast) 24%, var(--card)); border: 2px dashed var(--forecast); }
+.cal-day.tile.spotting { border-color: #ef6351; }
+.cal-day.tile.period { color: #fff; border-color: #fff; box-shadow: 0 2px 6px rgba(209, 80, 63, .35); background: linear-gradient(160deg, #ec8f80, #e17766); }
+.cal-day.tile.flow-heavy { background: linear-gradient(160deg, #e57368, #cf4b3b); }
+.cal-day.tile.flow-medium { background: linear-gradient(160deg, #ec8f80, #e17766); }
+.cal-day.tile.flow-light { background: linear-gradient(160deg, #f6b9ab, #ef9d8c); }
+.cal-day.tile.period .dn sup { color: #fff; opacity: .9; }
+.cal-day.tile.today { outline: 2px solid var(--text); outline-offset: 1px; font-weight: 700; border-color: var(--line); }
+.cal-day.tile.period.today { border-color: #fff; }
+.scroll-month + .scroll-month { margin-top: 1.1rem; }
+.scroll-title { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .5rem; color: var(--text); }
+.cal-banner { margin: .9rem 0 0; padding: .7rem .9rem; border-radius: 14px; background: linear-gradient(90deg, #c9d4f5, #9fb4e8); color: #1f2a4d; font-size: .9rem; font-weight: 600; }
+.legend li { align-items: center; }
+.legend li svg { flex: none; }
+.sw.period { background: linear-gradient(160deg, #ec8f80, #e17766); }
+
+/* seções do registro do dia com ícone */
+.mi.sm { width: 30px; height: 30px; border-radius: 10px; }
+.sec summary { gap: .6rem; }
+.chip .em { display: inline-flex; align-items: center; gap: 1px; margin-right: .35rem; line-height: 1; }
+.chip .em svg { display: block; }
+
+/* ajustes finos do calendário em blocos */
+.cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-day.tile .petals { top: auto; bottom: 4px; right: 3px; }
+.cal-day.tile .moon { top: 22px; bottom: auto; right: 3px; }
+.cal-day.tile .dn { white-space: nowrap; }

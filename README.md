@@ -11,8 +11,8 @@ Calendário menstrual e de fertilidade, feito como app web instalável (PWA).
 | Área | Recursos |
 |---|---|
 | **Início** | Dia do ciclo, contagem para a próxima menstruação, aviso de atraso, chance de gravidez do dia (de 1 a 4 pétalas) e lembretes do dia |
-| **Calendário** | Visões de mês, 3 meses e ano; menstruação, dias previstos, janela fértil, ovulação e fases da lua |
-| **Registro do dia** | Fluxo, sintomas (com busca), humor, muco cervical, testes de ovulação e gravidez, sexo, pílula, peso, altura, cintura, temperatura, pressão arterial, consulta e notas |
+| **Calendário** | Visões de mês (em blocos, com o dia do ciclo), rolagem contínua, 3 meses e ano. Mostra a menstruação com degradê por intensidade, dias previstos, flores de fertilidade e ovulação, fases da lua e **os ícones do que foi registrado** no dia (sexo, medicamento, corrimento, sintomas e humores) |
+| **Registro do dia** | Fluxo, sintomas (com busca e ícone), humor, muco cervical, testes de ovulação e gravidez, sexo, **medicamentos** e pílula, peso, altura, cintura, temperatura, pressão arterial, consulta e notas |
 | **Previsão** | Modo padrão (duração constante) e avançado (média dos últimos 12 meses, a partir de 3 ciclos), com opção de ignorar ciclos muito longos |
 | **Visão** | Gráficos (ciclos, menstruação, peso, temperatura, cintura, pressão), lista de ciclos editável e relatório para o médico (últimos 12 meses, para imprimir ou copiar) |
 | **Modos** | Padrão, simples (só o essencial), gravidez e menopausa |

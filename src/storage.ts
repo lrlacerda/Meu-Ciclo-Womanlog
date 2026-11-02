@@ -65,6 +65,11 @@ const clamp = (n: unknown, [min, max]: readonly [number, number], fallback: numb
 const pick = <T extends string>(v: unknown, allowed: readonly T[]): T | undefined => (allowed.includes(v as T) ? (v as T) : undefined);
 const pos = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : undefined);
 const strs = (a: unknown) => (Array.isArray(a) ? a.filter((x): x is string => typeof x === 'string').slice(0, 40) : undefined);
+const medList = (a: unknown): string[] | undefined => {
+  if (!Array.isArray(a)) return undefined;
+  const out = [...new Set(a.filter((x): x is string => typeof x === 'string').map((x) => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 20);
+  return out.length ? out : undefined;
+};
 const text = (s: unknown, max: number) => (typeof s === 'string' && s.trim() ? s.slice(0, max) : undefined);
 
 function sanitizeEntries(raw: unknown): Entries {
@@ -83,6 +88,7 @@ function sanitizeEntries(raw: unknown): Entries {
       orgasm: e.orgasm === true ? true : undefined,
       masturbation: e.masturbation === true ? true : undefined,
       pill: e.pill === true ? true : undefined,
+      meds: medList(e.meds),
       mucus: pick(e.mucus, ['none', 'sticky', 'creamy', 'watery', 'eggwhite']),
       ovTest: pick(e.ovTest, ['negative', 'positive', 'peak']),
       pregTest: pick(e.pregTest, ['negative', 'positive']),

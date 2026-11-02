@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SETTINGS,
   addDays,
+  cycleDayOn,
   cycleList,
   removeRun,
   setRun,
@@ -240,5 +241,19 @@ describe('edição de menstruações', () => {
   it('adicionar uma nova menstruação', () => {
     const out = setRun(e, null, '2026-03-29', 3);
     expect(getPeriodRuns(out).map((r) => r.start)).toEqual(['2026-03-01', '2026-03-29']);
+  });
+});
+
+describe('dia do ciclo', () => {
+  const starts = ['2026-02-26', '2026-03-26'];
+  it('conta a partir do último início até a data', () => {
+    expect(cycleDayOn('2026-02-26', starts)).toBe(1);
+    expect(cycleDayOn('2026-03-10', starts)).toBe(13);
+    expect(cycleDayOn('2026-03-26', starts)).toBe(1); // novo ciclo recomeça em 1
+    expect(cycleDayOn('2026-03-27', starts)).toBe(2);
+  });
+  it('sem início anterior ou muito depois, não mostra número', () => {
+    expect(cycleDayOn('2026-02-01', starts)).toBeNull();
+    expect(cycleDayOn('2026-06-30', starts)).toBeNull(); // mais de 60 dias depois do último início
   });
 });

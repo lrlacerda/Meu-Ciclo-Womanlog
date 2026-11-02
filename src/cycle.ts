@@ -17,6 +17,7 @@ export interface DayEntry {
   orgasm?: boolean;
   masturbation?: boolean;
   pill?: boolean;
+  meds?: string[]; // medicamentos tomados no dia
   mucus?: Mucus;
   ovTest?: OvTest;
   pregTest?: PregTest;
@@ -147,6 +148,21 @@ export function setRun(entries: Entries, old: PeriodRun | null, start: string, l
 
 /** A menstruação mais recente ainda pode estar em andamento (terminou hoje ou ontem). */
 const isOngoing = (last: PeriodRun | undefined, today?: string) => !!today && !!last && diffDays(today, last.end) <= 1;
+
+/**
+ * Dia do ciclo de uma data: conta a partir do último início de menstruação (registrado ou previsto) até essa data.
+ * `starts` precisa estar em ordem crescente. Passou de 60 dias, devolve null (ciclo sem referência).
+ */
+export function cycleDayOn(date: string, starts: string[]): number | null {
+  let last: string | null = null;
+  for (const s of starts) {
+    if (s <= date) last = s;
+    else break;
+  }
+  if (!last) return null;
+  const d = diffDays(date, last) + 1;
+  return d <= 60 ? d : null;
+}
 
 // ---------- estatísticas ----------
 export interface CycleStats {

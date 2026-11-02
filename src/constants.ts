@@ -88,6 +88,8 @@ export const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho
 export const MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const WD = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 export const weekdays = (weekStart: 0 | 1) => (weekStart === 1 ? [...WD.slice(1), WD[0]] : WD);
+const WD3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+export const weekdays3 = (weekStart: 0 | 1) => (weekStart === 1 ? [...WD3.slice(1), WD3[0]] : WD3);
 
 // Pictogramas (emoji) para reconhecer sintomas e humores de relance.
 export const SYMPTOM_EMOJI: Record<string, string> = {

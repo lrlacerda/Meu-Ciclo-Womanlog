@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS } from './cycle';
+import { DEFAULT_SETTINGS, isEmptyEntry } from './cycle';
 import { backupJSON, emptyData, newProfile, parseImport, sanitize, updateActive, activeProfile } from './storage';
 import { fmtNum, lengthFromCm, lengthToCm, parseNum, tempFromC, tempToC, weightFromKg, weightToKg } from './units';
 
@@ -135,5 +135,25 @@ describe('gravidez, lembretes e lua na validação', () => {
     expect(r[0]).toMatchObject({ label: 'Pílula', lastDone: '2026-03-02', enabled: true });
     expect(r[1].rule).toEqual({ type: 'afterPeriod', offset: 30 });
     expect(r[1].enabled).toBe(false);
+  });
+});
+
+describe('medicamentos', () => {
+  it('limpa a lista: sem vazios, sem repetidos, com limite de tamanho', () => {
+    const d = sanitize({
+      entries: {
+        '2026-01-01': { date: '2026-01-01', meds: ['  Amoxicilina ', 'Amoxicilina', '', 3, 'x'.repeat(80)] },
+        '2026-01-02': { date: '2026-01-02', meds: [] },
+        '2026-01-03': { date: '2026-01-03', meds: 'não é lista' },
+      },
+    })!;
+    const e = activeProfile(d).entries;
+    expect(e['2026-01-01'].meds).toEqual(['Amoxicilina', 'x'.repeat(40)]);
+    expect(e['2026-01-02'].meds).toBeUndefined();
+    expect(e['2026-01-03'].meds).toBeUndefined();
+  });
+
+  it('um dia só com medicamento não é considerado vazio', () => {
+    expect(isEmptyEntry({ date: '2026-01-01', meds: ['Dipirona'] })).toBe(false);
   });
 });

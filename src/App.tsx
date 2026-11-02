@@ -104,6 +104,12 @@ export default function App() {
   const due = useMemo(() => dueOn(reminders, today, ctx), [reminders, today, ctx]);
   useReminderNotifications(due);
 
+  const knownMeds = useMemo(() => {
+    const count = new Map<string, number>();
+    for (const e of Object.values(entries)) for (const m of e.meds ?? []) count.set(m, (count.get(m) ?? 0) + 1);
+    return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([m]) => m);
+  }, [entries]);
+
   const setEntry = (entry: DayEntry) =>
     setData((d) =>
       updateActive(d, (p) => {
@@ -169,7 +175,7 @@ export default function App() {
             )}
           </>
         )}
-        {tab === 'calendar' && <Calendar entries={entries} preds={preds} windows={windows} today={today} weekStart={data.ui.weekStart} moon={data.ui.moon} simple={simple} onPick={setEditing} />}
+        {tab === 'calendar' && <Calendar entries={entries} preds={preds} windows={windows} today={today} weekStart={data.ui.weekStart} moon={data.ui.moon} simple={simple} summary={pregnant ? null : summary} showCycleDay={!pregnant && !settings.menopause} onPick={setEditing} />}
         {tab === 'stats' && <Stats entries={entries} today={today} units={data.ui.units} onOpenReport={() => setReporting(true)} onEditRun={(run) => setRunEdit({ run })} />}
         {tab === 'settings' && <Settings data={data} today={today} ctx={ctx} onChange={setData} />}
       </main>
@@ -189,7 +195,7 @@ export default function App() {
         ))}
       </nav>
 
-      {editing && <DayEditor key={`${profile.id}-${editing}`} date={editing} entry={entries[editing]} units={data.ui.units} moon={data.ui.moon} simple={simple} onChange={setEntry} onClose={() => setEditing(null)} />}
+      {editing && <DayEditor key={`${profile.id}-${editing}`} date={editing} entry={entries[editing]} units={data.ui.units} moon={data.ui.moon} simple={simple} knownMeds={knownMeds} onChange={setEntry} onClose={() => setEditing(null)} />}
       {reporting && <Report entries={entries} name={profile.name} units={data.ui.units} onClose={() => setReporting(false)} />}
       {runEdit && (
         <CycleEditor
