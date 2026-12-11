@@ -3,6 +3,17 @@
 Calendário menstrual e de fertilidade, feito como app web instalável (PWA).
 **Sem anúncios, sem conta e sem rastreamento**: todos os registros ficam no próprio aparelho.
 
+**Demo online:** https://meu-ciclo-liard.vercel.app (abra no celular e use "Adicionar à tela inicial")
+
+<p align="center">
+  <img src="docs/screenshots/01-inicio.png" width="23%" alt="Tela inicial com o dia do ciclo e a previsão" />
+  <img src="docs/screenshots/02-calendario.png" width="23%" alt="Calendário em blocos com ícones do que foi registrado" />
+  <img src="docs/screenshots/03-visao.png" width="23%" alt="Visão com gráficos e lista de ciclos" />
+  <img src="docs/screenshots/04-ajustes.png" width="23%" alt="Ajustes: perfis, paletas, unidades, PIN e backup" />
+</p>
+
+*Os dados das imagens são fictícios.*
+
 > Projeto pessoal, inspirado em apps de acompanhamento de ciclo como o WomanLog.
 > Não tem relação com eles e não usa nenhum código, ícone ou imagem de terceiros: o visual e os ícones foram desenhados para este app.
 
@@ -85,3 +96,7 @@ A lógica de datas e previsões fica em módulos puros (sem React), e é neles q
 - Importar o histórico a partir de prints ou de outros apps
 - Mais visões do calendário (por exemplo, calendário redondo)
 - Gráficos extras e comparação entre ciclos
+
+## Licença
+
+[MIT](LICENSE)
